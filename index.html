@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoseDLLM · ICLR 2027</title>
+<meta name="citation_title" content="Bridging Semantic Reasoning and Geometric Refinement with Diffusion Language Models for Multimodal 3D Human Pose">
+<meta name="citation_author" content="Guorui Song">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Guocun Wang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Runqing Tang">
+<meta name="citation_author_institution" content="Beijing University of Posts and Telecommunications">
+<meta name="citation_author" content="Jing Lin">
+<meta name="citation_author_institution" content="Nanyang Technological University">
+<meta name="citation_author" content="Yuxiao Yang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Junzhe Lu">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Minghao Yang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Feice Huang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Yurong Fu">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Rui Zhang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Zhe Huang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Luyuan Zhang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="Kangjie Chen">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_author" content="ZhiHong Zhu">
+<meta name="citation_author_institution" content="Peking University">
+<meta name="citation_author" content="Ensheng Shi">
+<meta name="citation_author_institution" content="Xi'an Jiaotong University">
+<meta name="citation_author" content="Haoqian Wang">
+<meta name="citation_author_institution" content="Tsinghua University">
+<meta name="citation_conference_title" content="International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_pdf_url" content="https://loststars2002.github.io/posedllm/PoseDLLM.pdf">
+<meta name="description" content="Explore PoseDLLM, a discrete-to-continuous diffusion framework for multimodal 3D human pose estimation, generation and editing.">
+<link rel="stylesheet" href="style.css?v=13">
+<script defer src="site.js?v=8"></script>
+</head>
+<body id="top">
+<header><div class="wrap nav">
+<a class="brand" href="#top"><canvas width="72" height="72" aria-hidden="true"></canvas>PoseDLLM</a>
+<nav><a href="#editing">3D Editing</a><a href="#generation">3D Generation</a><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#performance">Results</a></nav>
+<a class="venue" href="#overview">ICLR 2027</a>
+</div></header>
+<main>
+<div id="overview"><div class="wrap hero">
+<div class="intro">
+<div class="eyebrow"><i></i> Accepted at ICLR 2027</div>
+<h1>Pose<span>DLLM</span></h1>
+<h2>Bridging Semantic Reasoning and Geometric Refinement with Diffusion Language Models for Multimodal 3D Human Pose</h2>
+<div class="authors"><span>Guorui Song<sup>1</sup></span>, <span>Guocun Wang<sup>1</sup></span>, <span>Runqing Tang<sup>2</sup></span>, <span>Jing Lin<sup>5</sup></span>, <span>Yuxiao Yang<sup>1</sup></span>, <span>Junzhe Lu<sup>1</sup></span>, <span>Minghao Yang<sup>1</sup></span>, <span>Feice Huang<sup>1</sup></span>, <span>Yurong Fu<sup>1</sup></span>, <span>Rui Zhang<sup>1</sup></span>, <span>Zhe Huang<sup>1</sup></span>, <span>Luyuan Zhang<sup>1</sup></span>, <span>Kangjie Chen<sup>1</sup></span>, <span>ZhiHong Zhu<sup>3</sup></span>, <span>Ensheng Shi<sup>4</sup></span>, <span>Haoqian Wang<sup>1</sup></span></div>
+<div class="affiliation"><span><sup>1</sup>Tsinghua University</span><span><sup>2</sup>Beijing University of Posts and Telecommunications</span><span><sup>3</sup>Peking University</span><span><sup>4</sup>Xi'an Jiaotong University</span><span><sup>5</sup>Nanyang Technological University</span></div>
+<p>PoseDLLM connects a diffusion language model to a 3D human body model. It can turn a sentence into a pose, edit a pose by instruction, or describe how two poses differ.</p>
+<div class="actions">
+<a class="primary" href="#editing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D demos</a>
+<a id="watch" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4.9a1.7 1.7 0 0 1 2.55-1.47l12.3 7.1a1.7 1.7 0 0 1 0 2.94l-12.3 7.1A1.7 1.7 0 0 1 5 19.1Z"/></svg>Video</a>
+<a href="PoseDLLM.pdf?v=ntu12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M8 13h8m-8 4h6"/></svg>Paper</a>
+<a class="code-link" href="https://github.com/loststars2002/posedllm/tree/main/inference" aria-label="PoseDLLM code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.31-3.76-1.31-.5-1.3-1.23-1.65-1.23-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.26 2.12 3.7 1.5.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>Code</a>
+<a class="weight-link" href="https://huggingface.co/GuoruiSong/posedllm-inference" aria-label="PoseDLLM weights on Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M3.1 5.2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm17.8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 14.9a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Zm13.6 0a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM8.1 3.6c-.7 0-1.2.6-1.2 1.3v3.5c0 1.8 1.2 3.1 2.9 3.1h4.4c1.7 0 2.9-1.3 2.9-3.1V4.9c0-.7-.5-1.3-1.2-1.3s-1.2.6-1.2 1.3v2.3H9.3V4.9c0-.7-.5-1.3-1.2-1.3Zm-1.3 9.7v3.1c0 2.1 1.6 3.8 3.6 3.8h3.2c2 0 3.6-1.7 3.6-3.8v-3.1c-.6.3-1.2.4-1.8.4h-6.8c-.6 0-1.2-.1-1.8-.4Z"/></svg>Weights</a>
+</div>
+</div>
+<div class="stage" role="group" aria-label="Pose gallery from the overview figure">
+<canvas id="field" width="1280" height="1060" aria-hidden="true"></canvas>
+<div class="poses" aria-hidden="true"></div>
+<div class="controls"><button aria-label="Previous pose">←</button><output>01 / 05</output><button aria-label="Next pose">→</button></div>
+</div></div></div>
+<div id="video" role="region" aria-labelledby="film-title">
+<div class="wrap film-layout">
+<div class="film-title">
+<div class="kicker">Research video <span> / 04:44</span></div>
+<h2 id="film-title">From text remasking<br> to 3D human pose</h2>
+</div>
+<div class="film-player">
+<video controls playsinline preload="none" poster="assets/film-cover.webp" width="1920" height="1080" aria-label="PoseDLLM research video with English narration and subtitles">
+<source src="assets/PoseDLLM-720p.mp4" media="(max-width: 800px)" type="video/mp4">
+<source src="assets/PoseDLLM.mp4" type="video/mp4">
+</video>
+<button id="play-film" aria-label="Play PoseDLLM research video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4.9a1.7 1.7 0 0 1 2.55-1.47l12.3 7.1a1.7 1.7 0 0 1 0 2.94l-12.3 7.1A1.7 1.7 0 0 1 5 19.1Z"/></svg></button>
+</div>
+<div class="film-details">
+<div class="chapters" hidden>
+<button data-start="0"><span>00:00</span>The idea and method</button>
+<button data-start="90.29"><span>01:30</span>3D comparisons</button>
+<button data-start="168.625"><span>02:49</span>Benchmarks and limitations</button>
+</div>
+<div class="film-files">Download MP4 <a download href="assets/PoseDLLM.mp4">1080p</a><a download href="assets/PoseDLLM-720p.mp4">720p</a></div>
+</div>
+</div>
+</div>
+<section id="editing"><div class="wrap">
+<div class="kicker">01 / Pose + text → 3D</div>
+<h2>Pose editing</h2>
+<p>Drag to rotate all poses together. Select a model name to compare it with PoseDLLM.</p><div class="demo" data-id="posefix10">
+<div class="eyebrow">Example 01</div>
+<h3>A small change to the knee</h3>
+<blockquote>“Adjust the position by slightly lowering the left foot and slightly unfolding the left knee.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count6">
+<figure class="model"><figcaption>Input</figcaption><canvas hidden tabindex="0" aria-label="Input 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Input prediction" data-fallback="assets/posefix1-0-0.jpg"></figure>
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posefix1-0-1.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posefix1-0-2.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posefix1-0-3.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posefix1-0-4.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posefix1-0-5.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button>
+</div><div class="demo" data-id="posefix22">
+<div class="eyebrow">Example 02</div>
+<h3>Coordinating the elbow, hand and knee</h3>
+<blockquote>“Open the right elbow slightly more. The right forearm must be parallel to the ground, move the right hand slightly lower and the left knee should be straight then move the left hand backward a little.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count6">
+<figure class="model"><figcaption>Input</figcaption><canvas hidden tabindex="0" aria-label="Input 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Input prediction" data-fallback="assets/posefix2-2-0.jpg"></figure>
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posefix2-2-1.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posefix2-2-2.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posefix2-2-3.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posefix2-2-4.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posefix2-2-5.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button>
+</div><div class="demo" data-id="posefix23">
+<div class="eyebrow">Example 03</div>
+<h3>Balance on one leg</h3>
+<blockquote>“Your left calf and your left forearm must be aligned horizontally while your left knee and your left elbow are in L-shape and your right knee must be unbent, move your right hand forward slightly while bringing your left arm backward slightly then move your left hand up a little and it needs to be horizontally aligned with your right upper arm then move both your hands slightly leftwards.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count6">
+<figure class="model"><figcaption>Input</figcaption><canvas hidden tabindex="0" aria-label="Input 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Input prediction" data-fallback="assets/posefix2-3-0.jpg"></figure>
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posefix2-3-1.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posefix2-3-2.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posefix2-3-3.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posefix2-3-4.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posefix2-3-5.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button><p class="tip">Start with the input pose. Rotate to the side to see how far the raised foot travels behind the standing leg.</p>
+</div><small>Input and target poses use test annotations. Model predictions are reconstructed from the paper’s images, so depth and hand orientation are approximate.</small>
+</div></section>
+<section id="generation"><div class="wrap">
+<div class="kicker">02 / Text → 3D</div>
+<h2>Pose generation</h2>
+<p>Drag to rotate all poses together. Select a model name to compare it with PoseDLLM.</p><div class="demo" data-id="posegeneration3">
+<div class="eyebrow">Example 01</div>
+<h3>Bent arms and a sideways lean</h3>
+<blockquote>“Torso is slightly leaning to the right, head is looking slightly left, knees are slightly bent, arms are out to the sides and bent to the left.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count5">
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posegeneration-3-0.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posegeneration-3-1.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posegeneration-3-2.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posegeneration-3-3.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posegeneration-3-4.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button><p class="tip">Look at the angle of the elbows and the direction of the head relative to the torso.</p>
+</div><div class="demo" data-id="posegeneration2">
+<div class="eyebrow">Example 02</div>
+<h3>Head tilt and raised knee</h3>
+<blockquote>“Human pose can be described as words: head is tilted to the right, right knee is up, right arm is down, left arm is angled to the side.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count5">
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posegeneration-2-0.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posegeneration-2-1.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posegeneration-2-2.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posegeneration-2-3.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posegeneration-2-4.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button><p class="tip">Compare the tilt of the head with the height of the right knee and the reach of the left arm.</p>
+</div><div class="demo" data-id="posegeneration0">
+<div class="eyebrow">Example 03</div>
+<h3>Arm swing and gaze</h3>
+<blockquote>“Right leg is straight angled out to the side, arms are swaying to the right, head is looking to the right slightly down.”</blockquote>
+<div class="toolbar"><span class="view-label">Interactive 3D</span>
+<div class="orbit"><button class="turn">Turn 90°</button><button aria-label="Zoom out" data-zoom=".8">−</button><button aria-label="Zoom in" data-zoom="1.25">+</button><button class="reset">Reset</button></div></div>
+<div class="status" role="status">Loading 3D poses…</div>
+<div class="models count5">
+<figure class="model"><figcaption>PoseLLaVA</figcaption><canvas hidden tabindex="0" aria-label="PoseLLaVA 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseLLaVA prediction" data-fallback="assets/posegeneration-0-0.jpg"></figure>
+<figure class="model"><figcaption>ChatPose</figcaption><canvas hidden tabindex="0" aria-label="ChatPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="ChatPose prediction" data-fallback="assets/posegeneration-0-1.jpg"></figure>
+<figure class="model"><figcaption>UniPose</figcaption><canvas hidden tabindex="0" aria-label="UniPose 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="UniPose prediction" data-fallback="assets/posegeneration-0-2.jpg"></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><canvas hidden tabindex="0" aria-label="PoseDLLM 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="PoseDLLM prediction" data-fallback="assets/posegeneration-0-3.jpg"></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><canvas hidden tabindex="0" aria-label="Ground truth 3D pose. Rotate all poses with the arrow keys."></canvas><img hidden width="384" height="384" alt="Ground truth prediction" data-fallback="assets/posegeneration-0-4.jpg"></figure>
+</div>
+<button class="restore" hidden>← Show all models</button>
+</div><small>Model predictions are reconstructed from the paper’s images. Depth and hand orientation are approximate. Ground truth comes from test annotations.</small>
+</div></section>
+<section id="tasks"><div class="wrap">
+<div class="kicker">03 / Tasks</div>
+<h2>Five tasks, one model</h2>
+<p>From an image, PoseDLLM estimates a 3D pose. From text, it generates or edits one. Given one or two poses, it describes the pose or explains what changed.</p><button aria-label="Enlarge the task overview" class="zoom architecture"><img alt="Examples of the five tasks and their input and output formats" data-src="assets/teaser_posedllm.png" height="831" style="height:auto" width="2300"/></button>
+</div></section>
+<section id="method"><div class="wrap">
+<div class="kicker">04 / Method</div>
+<h2>How language and 3D poses connect</h2>
+<p>A pose encoder maps 3D joint rotations into the language model’s embedding space, where the model can process them alongside words and image features. For 3D output, a decoder predicts rotations for all 24 SMPL joints. DPoser-X then refines the pose.</p><button aria-label="Enlarge the original paper diagram" class="zoom architecture"><img alt="PoseDLLM architecture and refinement pipeline" data-src="assets/pipeline_posedllm.png" height="1162" loading="lazy" style="height:auto" width="3200"/></button>
+</div></section>
+<section id="performance"><div class="wrap">
+<div class="kicker">05 / Results</div>
+<h2>Pose editing and generation</h2>
+<div class="scoreboards" id="editing-charts"></div>
+<small>All models receive the source SMPL pose and a text instruction. MPJPE measures mean joint error in millimeters. R@1 measures how often the correct target ranks first among 100 candidate poses.</small>
+<div class="sub"><h3>PoseFix and Posepart results</h3><p>Lower joint error (mm) and higher retrieval recall (%) are better. Bold values mark the best result in each column.</p><div id="editing-results" class="scores"></div></div><aside class="failure"><div><div class="eyebrow">Failure case</div><h3>Left and right on a tilted body</h3><p>The edit asks for both elbows to move left. The prediction raises a hand near the face and misses the target arm positions.</p></div><div class="models count3"><figure class="model"><figcaption>Input</figcaption><img alt="Input pose" data-src="assets/failure_case_adjustment-0-0.jpg" height="384" loading="lazy" width="384"/></figure>
+<figure class="model"><figcaption>Ground truth</figcaption><img alt="Ground truth pose" data-src="assets/failure_case_adjustment-0-1.jpg" height="384" loading="lazy" width="384"/></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><img alt="PoseDLLM pose" data-src="assets/failure_case_adjustment-0-2.jpg" height="384" loading="lazy" width="384"/></figure>
+</div></aside>
+
+<div class="sub"><h3>PoseScript results</h3><p>Lower joint error (mm) and higher retrieval recall (%) are better. Bold values mark the best result in each column.</p><div id="generation-results" class="scores"></div></div><aside class="failure" id="generation-failure"><div><div class="eyebrow">Failure case</div><h3>Several constraints at once</h3><p>The prompt calls for a forward lean and a left hand near head height. The predicted arm stays low even though the body leans forward.</p></div><div class="models count2"><figure class="model"><figcaption>Ground truth</figcaption><img alt="Ground truth pose" data-src="assets/failure_case_pose_gen-0-0.jpg" height="384" loading="lazy" width="384"/></figure>
+<figure class="model ours"><figcaption>PoseDLLM</figcaption><img alt="PoseDLLM pose" data-src="assets/failure_case_pose_gen-0-1.jpg" height="384" loading="lazy" width="384"/></figure>
+</div></aside>
+
+</div></section>
+<section id="estimation"><div class="wrap">
+<div class="kicker">06 / Image to pose</div>
+<h2>Pose estimation</h2>
+<div class="sub"><h3>Pose estimation on Human3.6M</h3>
+<p>PoseDLLM reaches 37.2 mm after alignment. HMR2.0 has the lowest unaligned error among these six models at 52.1 mm.</p>
+<div class="estimates"><div><h4>MPJPE ↓</h4><div class="bars"></div></div><div><h4>PA-MPJPE ↓</h4><div class="bars"></div></div></div>
+<small>Mean per-joint position error in millimeters. PA-MPJPE aligns the predicted pose with the target before measuring distance. Shorter bars are better.</small></div>
+</div></section>
+<section id="captioning"><div class="wrap">
+<div class="kicker">07 / 3D to text</div>
+<h2>Pose captioning</h2>
+<p>PoseScript asks for a description of one pose. PoseFix asks how to move from one pose to another.</p>
+<div class="caption-tables">
+<div class="scroll"><table><caption>PoseScript · Pose captioning</caption><thead><tr><th>Method</th><th>BLEU-4</th><th>ROUGE-L</th><th>METEOR</th></tr></thead><tbody><tr><td>PoseScript</td><td><b>12.9</b></td><td><b>33.9</b></td><td><b>34.2</b></td></tr><tr><td>UniPose</td><td>12.1</td><td>33.3</td><td>30.8</td></tr><tr><td>PoseDLLM</td><td>12.5</td><td>32.0</td><td>33.1</td></tr></tbody></table></div>
+<div class="scroll" id="differences"><table><caption>PoseFix · Pose differences</caption><thead><tr><th>Method</th><th>BLEU-4</th><th>ROUGE-L</th><th>METEOR</th></tr></thead><tbody><tr><td>PoseFix</td><td>12.0</td><td>33.5</td><td><b>36.7</b></td></tr><tr><td>UniPose</td><td>13.8</td><td><b>33.7</b></td><td>31.2</td></tr><tr><td>PoseDLLM</td><td><b>15.5</b></td><td>32.4</td><td>33.4</td></tr></tbody></table></div>
+</div>
+<small>Higher scores are better. Bold values mark the best score in each column.</small>
+</div></section>
+</main>
+<footer class="wrap">PoseDLLM · ICLR 2027 <a href="https://github.com/loststars2002/posedllm">Website source ↗</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Figure viewer"><form method="dialog"><button type="button" id="scale">Zoom in</button><button>Close ×</button></form><div><img alt=""></div></dialog>
+
+</body></html>

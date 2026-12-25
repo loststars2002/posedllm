@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use PoseDLLM, please cite the paper."
+title: "PoseDLLM: Bridging Semantic Reasoning and Geometric Refinement with Diffusion Language Models for Multimodal 3D Human Pose"
+authors:
+  - family-names: Song
+    given-names: Guorui
+  - family-names: Wang
+    given-names: Guocun
+  - family-names: Tang
+    given-names: Runqing
+  - family-names: Lin
+    given-names: Jing
+  - family-names: Yang
+    given-names: Yuxiao
+  - family-names: Lu
+    given-names: Junzhe
+  - family-names: Yang
+    given-names: Minghao
+  - family-names: Huang
+    given-names: Feice
+  - family-names: Fu
+    given-names: Yurong
+  - family-names: Zhang
+    given-names: Rui
+  - family-names: Huang
+    given-names: Zhe
+  - family-names: Zhang
+    given-names: Luyuan
+  - family-names: Chen
+    given-names: Kangjie
+  - family-names: Zhu
+    given-names: ZhiHong
+  - family-names: Shi
+    given-names: Ensheng
+  - family-names: Wang
+    given-names: Haoqian
+year: 2027
+url: https://github.com/loststars2002/posedllm/tree/main/inference
